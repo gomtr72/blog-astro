@@ -1,22 +1,229 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = "Astro 블로그", description = "Astro로 만든 개인 블로그입니다." } = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>{title}</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 	</head>
 	<body>
-		<slot />
+		<div class="site-container">
+			<header class="site-header">
+				<div class="container">
+					<div class="logo">
+						<a href="/">Astro 블로그</a>
+					</div>
+					<nav>
+						<ul>
+							<li><a href="/">홈</a></li>
+							<li><a href="/blog">블로그</a></li>
+							<li><a href="/about">소개</a></li>
+						</ul>
+					</nav>
+				</div>
+			</header>
+			
+			<main>
+				<slot />
+			</main>
+			
+			<footer class="site-footer">
+				<div class="container">
+					<p>&copy; {new Date().getFullYear()} Jowon Chae. All rights reserved.</p>
+					<div class="footer-links">
+						<a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+						<a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+						<a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+					</div>
+				</div>
+			</footer>
+		</div>
 	</body>
 </html>
 
-<style>
-	html,
-	body {
+<style is:global>
+	:root {
+		--color-primary: #4f46e5;
+		--color-primary-light: #6366f1;
+		--color-primary-dark: #4338ca;
+		--color-text: #1f2937;
+		--color-text-light: #4b5563;
+		--color-background: #ffffff;
+		--color-background-alt: #f9fafb;
+		--color-border: #e5e7eb;
+		--font-family: 'Noto Sans KR', sans-serif;
+		--container-width: 1200px;
+		--header-height: 70px;
+	}
+
+	* {
 		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	html {
+		font-family: var(--font-family);
+		color: var(--color-text);
+		background-color: var(--color-background);
+		font-size: 16px;
+		line-height: 1.6;
+	}
+
+	body {
+		min-height: 100vh;
+	}
+
+	.site-container {
+		display: flex;
+		flex-direction: column;
+		min-height: 100vh;
+	}
+
+	.container {
 		width: 100%;
-		height: 100%;
+		max-width: var(--container-width);
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+
+	main {
+		flex: 1;
+		padding: 2rem 0;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		line-height: 1.2;
+		margin-bottom: 1rem;
+	}
+
+	p {
+		margin-bottom: 1rem;
+	}
+
+	a {
+		color: var(--color-primary);
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	a:hover {
+		color: var(--color-primary-dark);
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	/* 헤더 스타일 */
+	.site-header {
+		background-color: var(--color-background);
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		height: var(--header-height);
+		display: flex;
+		align-items: center;
+	}
+
+	.site-header .container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.logo a {
+		font-size: 1.5rem;
+		font-weight: 700;
+		color: var(--color-text);
+	}
+
+	nav ul {
+		display: flex;
+		list-style: none;
+		gap: 2rem;
+	}
+
+	nav a {
+		font-weight: 500;
+		color: var(--color-text);
+		position: relative;
+	}
+
+	nav a:hover {
+		color: var(--color-primary);
+	}
+
+	nav a::after {
+		content: '';
+		position: absolute;
+		bottom: -5px;
+		left: 0;
+		width: 0;
+		height: 2px;
+		background-color: var(--color-primary);
+		transition: width 0.3s;
+	}
+
+	nav a:hover::after {
+		width: 100%;
+	}
+
+	/* 푸터 스타일 */
+	.site-footer {
+		background-color: var(--color-background-alt);
+		padding: 2rem 0;
+		border-top: 1px solid var(--color-border);
+		margin-top: 2rem;
+	}
+
+	.site-footer .container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	/* 반응형 스타일 */
+	@media (max-width: 768px) {
+		.site-header .container {
+			flex-direction: column;
+			padding: 1rem;
+		}
+
+		nav ul {
+			margin-top: 1rem;
+			gap: 1rem;
+		}
+
+		.site-footer .container {
+			flex-direction: column;
+			gap: 1rem;
+			text-align: center;
+		}
+
+		.footer-links {
+			justify-content: center;
+		}
 	}
 </style>

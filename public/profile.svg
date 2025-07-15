@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- 배경 -->
+  <circle cx="100" cy="100" r="100" fill="#f0f4ff" />
+  
+  <!-- 얼굴 -->
+  <circle cx="100" cy="85" r="55" fill="#fcd34d" />
+  
+  <!-- 머리카락 -->
+  <path d="M100,30 C60,30 40,60 40,90 C40,70 60,55 70,50 C60,60 55,70 55,85 C55,65 70,45 100,45 C130,45 145,65 145,85 C145,70 140,60 130,50 C140,55 160,70 160,90 C160,60 140,30 100,30" fill="#1e293b" />
+  
+  <!-- 눈 -->
+  <ellipse cx="80" cy="80" rx="8" ry="10" fill="#1e293b" />
+  <ellipse cx="120" cy="80" rx="8" ry="10" fill="#1e293b" />
+  
+  <!-- 안경 -->
+  <circle cx="80" cy="80" r="15" stroke="#6366f1" stroke-width="2" fill="none" />
+  <circle cx="120" cy="80" r="15" stroke="#6366f1" stroke-width="2" fill="none" />
+  <line x1="95" y1="80" x2="105" y2="80" stroke="#6366f1" stroke-width="2" />
+  <line x1="65" y1="75" x2="50" y2="70" stroke="#6366f1" stroke-width="2" />
+  <line x1="135" y1="75" x2="150" y2="70" stroke="#6366f1" stroke-width="2" />
+  
+  <!-- 입 -->
+  <path d="M85,105 Q100,115 115,105" stroke="#1e293b" stroke-width="2" fill="none" />
+  
+  <!-- 옷 -->
+  <path d="M45,185 C45,140 75,130 100,130 C125,130 155,140 155,185" fill="#4f46e5" />
+  <rect x="85" y="130" width="30" height="30" fill="white" />
+  <path d="M85,145 L115,145" stroke="#1e293b" stroke-width="2" />
+  <path d="M85,155 L115,155" stroke="#1e293b" stroke-width="2" />
+</svg> 

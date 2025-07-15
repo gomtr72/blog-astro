@@ -1,11 +1,334 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// 최근 블로그 포스트 가져오기
+const postFiles = import.meta.glob('./blog/*.md');
+const posts = await Promise.all(
+  Object.entries(postFiles).map(async ([path, importPost]) => {
+    const post = await importPost();
+    return {
+      url: path.replace('./','').replace('.md', ''),
+      frontmatter: post.frontmatter
+    };
+  })
+);
+
+// 최신 포스트 3개만 선택
+const recentPosts = posts
+  .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime())
+  .slice(0, 3);
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Astro 블로그 | 홈">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Astro로 만든<br>개인 블로그</h1>
+        <p>빠르고 가벼운 웹사이트를 위한 최적의 프레임워크로 제작된 블로그입니다.</p>
+        <div class="hero-buttons">
+          <a href="/blog" class="button primary">블로그 보기</a>
+          <a href="/about" class="button secondary">소개 보기</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="/hero-image.svg" alt="블로그 히어로 이미지" />
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Astro의 주요 기능</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>빠른 성능</h3>
+          <p>Astro는 최소한의 JavaScript를 사용하여 빠른 웹사이트를 제공합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3>Markdown 지원</h3>
+          <p>Markdown을 사용하여 쉽고 빠르게 콘텐츠를 작성할 수 있습니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>컴포넌트 기반</h3>
+          <p>재사용 가능한 컴포넌트로 효율적인 개발이 가능합니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>다양한 프레임워크</h3>
+          <p>React, Vue, Svelte 등 다양한 프레임워크와 함께 사용할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="recent-posts">
+    <div class="container">
+      <h2 class="section-title">최근 블로그 포스트</h2>
+      <div class="posts-grid">
+        {recentPosts.map(post => (
+          <article class="post-card">
+            <a href={`/${post.url}`}>
+              <h3>{post.frontmatter.title}</h3>
+              <div class="post-meta">
+                <span class="date">📅 {new Date(post.frontmatter.pubDate).toLocaleDateString('ko-KR', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric'
+                })}</span>
+              </div>
+              <p class="description">{post.frontmatter.description}</p>
+              <div class="read-more">더 읽기 →</div>
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="view-all">
+        <a href="/blog" class="button outline">모든 포스트 보기</a>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  /* 히어로 섹션 */
+  .hero {
+    padding: 4rem 0;
+    background: linear-gradient(to right, #f0f4ff, #e0e7ff);
+  }
+
+  .hero .container {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .hero-content {
+    flex: 1;
+  }
+
+  .hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: 2rem;
+    max-width: 500px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+  }
+
+  /* 버튼 스타일 */
+  .button {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .button.primary {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  .button.primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .button.secondary {
+    background-color: white;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  .button.secondary:hover {
+    background-color: #f9f9ff;
+    transform: translateY(-2px);
+  }
+
+  .button.outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  .button.outline:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
+
+  /* 섹션 공통 스타일 */
+  section {
+    padding: 4rem 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-primary);
+  }
+
+  /* 특징 섹션 */
+  .features {
+    background-color: var(--color-background-alt);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-align: center;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  /* 최근 포스트 섹션 */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .post-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%;
+  }
+
+  .post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .post-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+  }
+
+  .post-meta {
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .post-card .description {
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+  }
+
+  .read-more {
+    color: var(--color-primary);
+    font-weight: 500;
+    align-self: flex-end;
+  }
+
+  .view-all {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  /* 반응형 스타일 */
+  @media (max-width: 768px) {
+    .hero .container {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .hero p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-buttons {
+      justify-content: center;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,324 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// import.meta.glob 사용
+const postFiles = import.meta.glob('./*.md');
+const posts = await Promise.all(
+  Object.entries(postFiles).map(async ([path, importPost]) => {
+    const post = await importPost();
+    return {
+      url: path.replace('./','').replace('.md', ''),
+      frontmatter: post.frontmatter
+    };
+  })
+);
+
+// 날짜 기준으로 정렬 (최신순)
+const sortedPosts = posts.sort((a, b) => 
+  new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime()
+);
+
+// 태그 모음
+const allTags = [...new Set(posts.flatMap(post => post.frontmatter.tags))];
+---
+
+<Layout title="블로그 | Astro 블로그" description="Astro로 만든 블로그의 모든 포스트 목록입니다.">
+  <section class="blog-header">
+    <div class="container">
+      <h1>블로그</h1>
+      <p>Astro로 만든 블로그의 모든 포스트를 확인하세요.</p>
+    </div>
+  </section>
+
+  <div class="container blog-container">
+    <aside class="blog-sidebar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="포스트 검색..." />
+      </div>
+      
+      <div class="tags-filter">
+        <h3>태그</h3>
+        <div class="tags-list">
+          <button class="tag-button active" data-tag="all">전체</button>
+          {allTags.map(tag => (
+            <button class="tag-button" data-tag={tag}>{tag}</button>
+          ))}
+        </div>
+      </div>
+    </aside>
+    
+    <main class="blog-main">
+      <div class="posts-grid">
+        {sortedPosts.map(post => (
+          <article class="post-card" data-tags={post.frontmatter.tags.join(' ')}>
+            <a href={`/blog/${post.url}`}>
+              <div class="post-content">
+                <h2>{post.frontmatter.title}</h2>
+                <div class="post-meta">
+                  <span class="date">📅 {new Date(post.frontmatter.pubDate).toLocaleDateString('ko-KR', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}</span>
+                  <span class="author">✍️ {post.frontmatter.author}</span>
+                </div>
+                <p class="description">{post.frontmatter.description}</p>
+                <div class="tags">
+                  {post.frontmatter.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <div class="read-more">
+                <span>더 읽기 →</span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </main>
+  </div>
+</Layout>
+
+<script>
+  // 검색 기능
+  const searchInput = document.getElementById('searchInput');
+  const postCards = document.querySelectorAll('.post-card');
+  
+  searchInput.addEventListener('input', filterPosts);
+  
+  // 태그 필터링
+  const tagButtons = document.querySelectorAll('.tag-button');
+  tagButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      // 활성화된 버튼 스타일 변경
+      tagButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      // 태그 기준으로 필터링
+      const selectedTag = button.getAttribute('data-tag');
+      filterByTag(selectedTag);
+    });
+  });
+  
+  function filterPosts() {
+    const searchTerm = searchInput.value.toLowerCase();
+    const activeTag = document.querySelector('.tag-button.active').getAttribute('data-tag');
+    
+    postCards.forEach(card => {
+      const title = card.querySelector('h2').textContent.toLowerCase();
+      const description = card.querySelector('.description').textContent.toLowerCase();
+      const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+      
+      // 검색어와 태그 모두 일치해야 표시
+      const matchesTag = activeTag === 'all' || card.getAttribute('data-tags').includes(activeTag);
+      
+      if (matchesSearch && matchesTag) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+  
+  function filterByTag(tag) {
+    postCards.forEach(card => {
+      if (tag === 'all') {
+        card.style.display = 'block';
+      } else {
+        if (card.getAttribute('data-tags').includes(tag)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      }
+    });
+    
+    // 검색어도 함께 적용
+    filterPosts();
+  }
+</script>
+
+<style>
+  /* 블로그 헤더 */
+  .blog-header {
+    background: linear-gradient(to right, #f0f4ff, #e0e7ff);
+    padding: 3rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .blog-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+  
+  .blog-header p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  /* 블로그 레이아웃 */
+  .blog-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  
+  /* 사이드바 */
+  .blog-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    height: fit-content;
+  }
+  
+  .search-box {
+    margin-bottom: 1.5rem;
+  }
+  
+  .search-box input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+  }
+  
+  .search-box input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1);
+  }
+  
+  .tags-filter h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+  
+  .tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .tag-button {
+    background-color: #f1f5f9;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .tag-button:hover {
+    background-color: #e2e8f0;
+  }
+  
+  .tag-button.active {
+    background-color: var(--color-primary);
+    color: white;
+  }
+  
+  /* 포스트 그리드 */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  
+  .post-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--color-border);
+  }
+  
+  .post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  }
+  
+  .post-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  .post-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+  }
+  
+  .post-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+  
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+  }
+  
+  .post-card .description {
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  
+  .tag {
+    background-color: #f1f5f9;
+    color: var(--color-text-light);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+  
+  .read-more {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-weight: 500;
+    text-align: right;
+    background-color: #fafafa;
+  }
+  
+  /* 반응형 스타일 */
+  @media (max-width: 768px) {
+    .blog-container {
+      grid-template-columns: 1fr;
+    }
+    
+    .blog-sidebar {
+      position: static;
+      margin-bottom: 2rem;
+    }
+    
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style> 

@@ -1,0 +1,262 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="소개 | Astro 블로그" description="Astro 블로그와 제작자에 대한 소개 페이지입니다.">
+  <section class="about-header">
+    <div class="container">
+      <h1>소개</h1>
+      <p>Astro로 만든 블로그와 제작자에 대해 알아보세요.</p>
+    </div>
+  </section>
+
+  <div class="container about-content">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Astro 블로그에 대하여</h2>
+        <p>
+          이 블로그는 Astro 프레임워크를 사용하여 제작된 개인 블로그입니다. 
+          Astro는 콘텐츠 중심 웹사이트를 위한 최신 웹 프레임워크로, 빠른 성능과 
+          최소한의 JavaScript를 제공합니다.
+        </p>
+        
+        <h3>주요 특징</h3>
+        <ul>
+          <li><strong>빠른 성능</strong> - Astro는 최소한의 JavaScript를 사용하여 빠른 웹사이트를 제공합니다.</li>
+          <li><strong>Markdown 지원</strong> - Markdown을 사용하여 쉽고 빠르게 콘텐츠를 작성할 수 있습니다.</li>
+          <li><strong>컴포넌트 기반</strong> - 재사용 가능한 컴포넌트로 효율적인 개발이 가능합니다.</li>
+          <li><strong>다양한 프레임워크 통합</strong> - React, Vue, Svelte 등 다양한 프레임워크와 함께 사용할 수 있습니다.</li>
+        </ul>
+        
+        <h3>기술 스택</h3>
+        <div class="tech-stack">
+          <span class="tech-badge">Astro</span>
+          <span class="tech-badge">HTML</span>
+          <span class="tech-badge">CSS</span>
+          <span class="tech-badge">JavaScript</span>
+          <span class="tech-badge">Markdown</span>
+        </div>
+      </div>
+      
+      <div class="about-profile">
+        <div class="profile-card">
+          <img src="/profile.svg" alt="프로필 이미지" class="profile-image" />
+          <h3>Jowon Chae</h3>
+          <p class="profile-title">웹 개발자 & 블로거</p>
+          <p class="profile-description">
+            웹 개발과 새로운 기술에 관심이 많은 개발자입니다. 
+            Astro, React, Next.js 등 다양한 프레임워크를 활용한 
+            웹 개발 경험을 공유합니다.
+          </p>
+          <div class="profile-links">
+            <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-section">
+      <h2>연락하기</h2>
+      <p>질문이나 제안이 있으시면 아래 방법으로 연락해주세요.</p>
+      
+      <div class="contact-methods">
+        <div class="contact-method">
+          <h3>이메일</h3>
+          <p><a href="mailto:example@example.com">example@example.com</a></p>
+        </div>
+        <div class="contact-method">
+          <h3>소셜 미디어</h3>
+          <p>Twitter, LinkedIn 또는 GitHub에서 메시지를 보내주세요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .about-header {
+    background: linear-gradient(to right, #f0f4ff, #e0e7ff);
+    padding: 3rem 0;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .about-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+  
+  .about-header p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .about-content {
+    margin-bottom: 4rem;
+  }
+  
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  
+  .about-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+  }
+  
+  .about-text h3 {
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem;
+    color: var(--color-text);
+  }
+  
+  .about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+  }
+  
+  .about-text ul {
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+  
+  .about-text li {
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+    color: var(--color-text-light);
+  }
+  
+  .tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  
+  .tech-badge {
+    background-color: var(--color-primary-light);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  
+  .profile-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    border: 3px solid var(--color-primary-light);
+    padding: 5px;
+  }
+  
+  .profile-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
+  }
+  
+  .profile-title {
+    color: var(--color-primary);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  
+  .profile-description {
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  
+  .profile-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .profile-links a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  
+  .profile-links a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+  }
+  
+  .contact-section {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--color-border);
+  }
+  
+  .contact-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--color-text);
+  }
+  
+  .contact-section > p {
+    margin-bottom: 2rem;
+    color: var(--color-text-light);
+  }
+  
+  .contact-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  
+  .contact-method h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-text);
+  }
+  
+  .contact-method p {
+    color: var(--color-text-light);
+  }
+  
+  .contact-method a {
+    color: var(--color-primary);
+    text-decoration: none;
+  }
+  
+  .contact-method a:hover {
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    
+    .about-profile {
+      order: -1;
+    }
+  }
+</style> 
